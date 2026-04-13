@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 public class StudentAnalyzer {
     private ArrayList<Student> studentList;
 
@@ -18,6 +19,13 @@ public class StudentAnalyzer {
         list.add(new Student("Yousef", 78));
         list.add(new Student("Hamza", 90));
 
+        StudentAnalyzer processor = new StudentAnalyzer(list);
+        Student highest = processor.findTopStudent();
+
+        System.out.println(processor.countAbove(90));
+        System.out.println(highest.getName() + "," + highest.getMarks());
+      
+
         
     }
     public int countAbove (int threshold){
@@ -25,10 +33,29 @@ public class StudentAnalyzer {
 
         for(int i = 0; i < studentList.size(); i++){
             if (studentList.get(i).getMarks() > threshold){
-                count++
+                count++;
             }
         }
         return count;
+    }
+
+    public void removeFailing(int passMark){
+        for(int i = studentList.size() - 1; i >= 0; i--){
+            if (studentList.get(i).getMarks() < passMark){
+                studentList.remove(i);
+            }
+        }
+    }
+
+    public Student findTopStudent(){
+        Student highest = studentList.get(0);
+
+        for(int i = 1; i < studentList.size(); i++){
+            if (studentList.get(i).getMarks() > highest.getMarks()){
+                highest = studentList.get(i);
+            }
+        }
+        return highest; 
     }
     
 }
