@@ -12,7 +12,7 @@ public class StudentAnalyzer {
         list.add(new Student("Ahmed", 91));
         list.add(new Student("Ali", 94));
         list.add(new Student("Mousa", 96));
-        list.add(new Student("Mansoor", 96));
+        list.add(new Student("Mohamed", 96));
         list.add(new Student("Adam", 80));
         list.add(new Student("Abdallah", 82));
         list.add(new Student("Omar", 83));
@@ -20,11 +20,19 @@ public class StudentAnalyzer {
         list.add(new Student("Hamza", 90));
 
         StudentAnalyzer processor = new StudentAnalyzer(list);
-        Student highest = processor.findTopStudent();
-
+        
         System.out.println(processor.countAbove(90));
+
+        Student highest = processor.findTopStudent();
         System.out.println(highest.getName() + "," + highest.getMarks());
-      
+
+        ArrayList<Student> highestList = processor.getTopStudents(90);
+        for (int i = 0; i < highestList.size(); i++){
+        Student current = highestList.get(i);
+        System.out.println(current.getName() + "," + current.getMarks());
+        }
+
+        System.out.println(processor.hasDuplicateNames());
 
         
     }
@@ -58,4 +66,26 @@ public class StudentAnalyzer {
         return highest; 
     }
     
+    public ArrayList<Student> getTopStudents (int threshold){
+        ArrayList<Student> highestList = new ArrayList<>();
+
+        for(int i = 0; i < studentList.size(); i++){
+            if (studentList.get(i).getMarks() >= threshold){
+                highestList.add(studentList.get(i));
+            }
+        }
+        return highestList;
+    }
+
+    public boolean hasDuplicateNames(){
+        for(int i = 0; i < studentList.size() - 1; i++){
+            for (int j = i + 1; j < studentList.size(); j++){
+                if(studentList.get(i).getName().equals(studentList.get(j).getName())){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
 }
