@@ -34,6 +34,9 @@ public class StudentAnalyzer {
 
         System.out.println(processor.hasDuplicateNames());
 
+        System.out.println(processor.isSorted());
+
+        System.out.println(processor.countImprovingPairs());
         
     }
     public int countAbove (int threshold){
@@ -88,4 +91,23 @@ public class StudentAnalyzer {
         return false;
     }
 
+    public boolean isSorted(){
+        for (int i = 0; i < studentList.size() - 1; i++){
+            if (studentList.get(i).getMarks() > studentList.get(i + 1).getMarks()){
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public int countImprovingPairs(){
+        int count = 0;
+
+        for(int i = 1; i < studentList.size(); i++){
+            if(studentList.get(i).getMarks() > studentList.get(i - 1).getMarks()){
+                count++;
+            }
+        }
+        return count;
+    }
 }
