@@ -29,7 +29,9 @@ public class StudentAnalyzer {
         System.out.println(processor.countAbove(90));
 
         processor.removeFailing(85);
-        System.out.println(list);
+        for (int i = 0; i < list.size(); i++){
+            System.out.println(list.get(i).getName + "," + list.get(i).getMarks);
+        }
         // we do this in order to get a clean result displayed since otherwise it will show random code 
         Student highest = processor.findTopStudent();
         System.out.println(highest.getName() + "," + highest.getMarks());
