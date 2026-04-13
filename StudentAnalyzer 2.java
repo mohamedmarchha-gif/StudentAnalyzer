@@ -28,6 +28,8 @@ public class StudentAnalyzer {
         // print the results of all methods
         System.out.println(processor.countAbove(90));
 
+        processor.removeFailing(85);
+        System.out.println(list);
         // we do this in order to get a clean result displayed since otherwise it will show random code 
         Student highest = processor.findTopStudent();
         System.out.println(highest.getName() + "," + highest.getMarks());
