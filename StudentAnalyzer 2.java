@@ -32,6 +32,7 @@ public class StudentAnalyzer {
         for (int i = 0; i < list.size(); i++){
             System.out.println(list.get(i).getName + "," + list.get(i).getMarks);
         }
+        System.out.println();
         // we do this in order to get a clean result displayed since otherwise it will show random code 
         Student highest = processor.findTopStudent();
         System.out.println(highest.getName() + "," + highest.getMarks());
@@ -42,6 +43,7 @@ public class StudentAnalyzer {
         Student current = highestList.get(i);
         System.out.println(current.getName() + "," + current.getMarks());
         }
+        System.out.println();
 
         System.out.println(processor.hasDuplicateNames());
 
